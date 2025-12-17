@@ -5,15 +5,36 @@ import time
 # =========================
 # MÊ CUNG (grid)
 # =========================
+
 grid = [
-    "+++++++++++++++",
-    "+s     +     e+",
-    "+ ++++ + ++++++",
-    "+     ++      +",
-    "+++ +++++++++ +",
-    "+             +",
-    "+++++++++++++++",
+    "+++++++++++++++++++++++++",
+    "+s      +       +       +",
+    "+ +++++ + +++++ + +++++ +",
+    "+ +     +     + +     + +",
+    "+ + +++++ +++ + + +++ + +",
+    "+ +     +   + + +   + + +",
+    "+ + +++++ + + + + + + + +",
+    "+ +     + + + + + + + + +",
+    "+ + +++ + + + + + + + + +",
+    "+ + +   + + + + + + + + +",
+    "+ + + +++ + + + + + + + +",
+    "+ + +     + + + + + + + +",
+    "+ + +++++++ + + + + + + +",
+    "+       +     + + + + + +",
+    "+ +++++ + +++++ + + + + +",
+    "+ +     +     + + + + + +",
+    "+ + +++++ +++ + + + + + +",
+    "+ +     +   + + + + + + +",
+    "+ + +++++ + + + + + + + +",
+    "+ +     + + + + + + + + +",
+    "+ + +++ + + + + + + + + +",
+    "+ + +   + + + + + + + + +",
+    "+ + + +++ + + + + + + + +",
+    "+ +         +       +   e+",
+    "+++++++++++++++++++++++++",
 ]
+
+
 
 # =========================
 # CÀI ĐẶT CỬA SỔ
@@ -47,7 +68,7 @@ solution_turtle = Cell("yellow")  # đường đi ngắn nhất
 
 walls = []
 path = set()
-graph = defaultdict(list)
+
 
 CELL = 24
 OFFSET_X = -588
@@ -108,6 +129,7 @@ def h(node, goal):
 # =========================
 # HIỂN THỊ ĐƯỜNG ĐI
 # =========================
+
 def draw_solution(parent, start, goal):
     print("\nVẽ đường đi ngắn nhất")
     path_nodes = []
@@ -118,7 +140,6 @@ def draw_solution(parent, start, goal):
     path_nodes.append(start)
     path_nodes.reverse()
 
-    # Vẽ từ start -> goal
     for i, pos in enumerate(path_nodes):
         if pos != start and pos != end_pos:
             solution_turtle.goto(pos)
@@ -126,22 +147,20 @@ def draw_solution(parent, start, goal):
             wn.update()
             print(f"  Bước {i}: Đã vẽ ô tại vị trí {pos}")
             time.sleep(DELAY_SOLUTION)
-
     wn.update()
 
 # =========================
 # THUẬT TOÁN A*
 # =========================
+graph = defaultdict(list)
 def A_star(graph, start, goal):
     print("\nBắt đầu thuật toán A*...")
-
     MO = [start]     # danh sách mở
     DONG = []        # danh sách đóng
     g = {start: 0}   # chi phí thực tế từ start
     f = {start: h(start, goal)}  # f = g + h
     parent = {}
     step_count = 0
-
     while MO:
         # Chọn node có f nhỏ nhất trong MO
         min_f = float('inf')
@@ -153,25 +172,20 @@ def A_star(graph, start, goal):
         n = min_node
         step_count += 1
         print(f"\nBước {step_count}: Đang xét ô tại vị trí {n}")
-
-        # Vẽ ô đang xét (màu xanh lam) - TRỪ điểm bắt đầu và kết thúc
         if n != start_pos and n != end_pos:
             path_turtle.goto(n)
             path_turtle.stamp()
             wn.update()
             print(f"  Đã vẽ ô màu xanh lam tại {n}")
             time.sleep(DELAY_ASTAR)
-
         # Nếu đến goal thì vẽ đường đi
         if n == goal:
             print("\nTìm thấy điểm kết thúc!")
             print(f"  Tổng số bước đã duyệt: {step_count}")
             draw_solution(parent, start, goal)
             return True
-
         MO.remove(n)
         DONG.append(n)
-
         # Mở rộng các ô kề
         neighbors = graph.get(n, [])
         print(f"  Có {len(neighbors)} ô lân cận có thể đi")
@@ -208,7 +222,7 @@ def main():
     start_time = time.time()
     success = A_star(graph, start_pos, end_pos)
     elapsed_time = time.time() - start_time
-    print(f"\n⏱ Thời gian chạy A*: {elapsed_time:.4f} giây")
+    print(f"\nThời gian chạy A*: {elapsed_time:.4f} giây")
 
     if success:
         print("\nGIẢI MÊ CUNG THÀNH CÔNG!")
