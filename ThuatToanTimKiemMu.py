@@ -152,7 +152,7 @@ def draw_solution(node):
     wn.update()
 
 # =========================
-# THUẬT TOÁN BFS (CHỈ TÌM, KHÔNG VẼ ĐƯỜNG ĐI NGAY)
+# THUẬT TOÁN BFS 
 # =========================
 def BFS(start, goal):
     frontier = deque([Node(start)])
